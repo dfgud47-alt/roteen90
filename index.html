@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#082b70">
+  <meta name="description" content="روتين التسعين: 90 يوماً من البناء الهادئ">
+  <title>روتين التسعين</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="assets/icon.png" alt=""><span>روتين التسعين</span></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="notificationsBtn" aria-label="التنبيهات" title="التنبيهات">♧</button>
+      <button class="icon-btn" id="settingsShortcut" aria-label="الإعدادات" title="الإعدادات">⚙</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-wrap">
+      <img class="hero" src="assets/home-visual.png" alt="روتين التسعين — 90 يوماً من البناء الهادئ">
+      <div class="hero-overlay">
+        <div class="hero-progress">
+          <span id="heroDay">قبل البداية</span>
+          <span id="heroPercent">0%</span>
+        </div>
+        <div class="progress-track"><div id="mainProgress" class="progress-fill"></div></div>
+      </div>
+    </section>
+
+    <section class="today-strip panel">
+      <div><small>تاريخ اليوم</small><strong id="todayDate">—</strong></div>
+      <div><small>رقم اليوم</small><strong id="dayNumber">—</strong></div>
+      <div><small>المتبقي</small><strong id="remainingDays">90 يوماً</strong></div>
+    </section>
+
+    <section class="quote panel">
+      <span class="quote-mark">❝</span>
+      <p id="dailyQuote">لا تنتظري الحماس، ابدئي وسيأتيك في الطريق.</p>
+      <small>خطوة هادئة كل يوم تصنع فرقاً.</small>
+    </section>
+
+    <nav class="nav-grid" aria-label="أقسام التطبيق">
+      <button class="nav-card active" data-view="home"><span>⌂</span>الرئيسية</button>
+      <button class="nav-card" data-view="daily"><span>✓</span>مهام اليوم</button>
+      <button class="nav-card" data-view="weekly"><span>◷</span>التحديات الأسبوعية</button>
+      <button class="nav-card" data-view="hobbies"><span>✿</span>رحلة الهوايات</button>
+      <button class="nav-card" data-view="calendar"><span>▦</span>تقويم التسعين</button>
+      <button class="nav-card" data-view="reports"><span>▤</span>التقييمات</button>
+      <button class="nav-card" data-view="notes"><span>✎</span>دفتر الملاحظات</button>
+      <button class="nav-card" data-view="settings"><span>⚙</span>الإعدادات</button>
+    </nav>
+
+    <section id="view-home" class="view">
+      <div class="section-heading"><div><small>رحلتك تبدأ بخطوة</small><h2>ملخص اليوم</h2></div><span class="gold-chip" id="phaseChip">مرحلة الانطلاق</span></div>
+      <div class="summary-grid">
+        <article class="stat-card"><span>الإنجاز اليومي</span><strong id="todayCount">0 / 3</strong><small>عادات يومية</small></article>
+        <article class="stat-card"><span>أيام مكتملة</span><strong id="completedDays">0</strong><small>من أصل 90 يوماً</small></article>
+        <article class="stat-card"><span>سلسلة الاستمرار</span><strong id="streakCount">0</strong><small>أيام متتالية مكتملة</small></article>
+      </div>
+      <div class="panel">
+        <div class="section-heading compact"><h3>مهام اليوم</h3><button class="text-btn" data-go="daily">عرض التفاصيل ←</button></div>
+        <div id="homeTasks" class="task-list"></div>
+      </div>
+      <div class="panel hobby-banner">
+        <div><small>هواية هذا الشهر</small><h3 id="homeHobbyTitle">فن الرسم</h3><p id="homeHobbyDesc">اكتشفي الألوان والخطوط، وامنحي إبداعك وقتاً خارج الشاشة.</p><button class="gold-btn" data-go="hobbies">اكتشفي أفكار الهواية</button></div>
+        <div class="hobby-symbol" id="homeHobbySymbol">✿</div>
+      </div>
+    </section>
+
+    <section id="view-daily" class="view hidden">
+      <div class="section-heading"><div><small>ثلاث عادات يومية</small><h2>مهام اليوم</h2></div><span id="dailyDateLabel" class="muted"></span></div>
+      <div class="panel">
+        <h3>١. الاستثمار بعد الفجر</h3>
+        <p class="muted">15 دقيقة تجمع بين الذكر والتحدي البدني والعقلي.</p>
+        <div class="subtasks">
+          <label class="check-row"><input type="checkbox" data-task="morningDhikr"><span><b>أذكار الصباح</b><small>ورد الذكر بعد الفجر.</small></span></label>
+          <label class="check-row"><input type="checkbox" data-task="physical"><span><b>التحدي البدني</b><small>حركة أو تمرين مناسب لقدرتك.</small></span></label>
+          <label class="check-row"><input type="checkbox" data-task="mental"><span><b>التحدي العقلي</b><small>تمرين ذهني أو سؤال يحفّز التفكير.</small></span></label>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>٢. ساعة الانغماس</h3>
+        <p class="muted">60 دقيقة تركيز في مشروع أو مهارة مهمة.</p>
+        <label class="field-label" for="focusProject">مجال التركيز اليوم</label>
+        <select id="focusProject"><option value="">اختاري مجالاً</option><option>القرآن</option><option>البحث العلمي</option><option>تطوير التطبيقات</option><option>التعلم واكتساب مهارة</option><option>مشروع آخر</option></select>
+        <label class="check-row single"><input type="checkbox" data-task="deepFocus"><span><b>أنجزت ساعة الانغماس</b><small>جلسة تركيز واحدة دون تشتيت.</small></span></label>
+      </div>
+      <div class="panel">
+        <h3>٣. هواية خارج الشاشة</h3>
+        <p class="muted">وقت حقيقي بعيداً عن الهاتف، وفق هواية الشهر.</p>
+        <div class="hobby-current" id="dailyHobby"></div>
+        <label class="check-row single"><input type="checkbox" data-task="offlineHobby"><span><b>مارست الهواية أو نشاطاً خارج الشاشة</b><small>لا يشترط أن يكون طويلاً؛ المهم أن تمنحيه وقتاً.</small></span></label>
+      </div>
+      <div class="panel">
+        <label class="field-label" for="dailyReflection">ملاحظة اليوم (اختياري)</label>
+        <textarea id="dailyReflection" rows="3" placeholder="ما الذي سار جيداً اليوم؟ وما الذي أريد تحسينه؟"></textarea>
+        <div class="button-row"><button class="gold-btn" id="saveDaily">حفظ اليوم</button><button class="outline-btn" id="clearToday">إلغاء تحديد مهام اليوم</button></div>
+        <p class="muted tiny">التعثر لا يصفر تقدمك. يمكنك العودة في اليوم التالي دون عقوبة.</p>
+      </div>
+    </section>
+
+    <section id="view-weekly" class="view hidden">
+      <div class="section-heading"><div><small>مراجعة وتوازن</small><h2>التحديات الأسبوعية</h2></div></div>
+      <div class="panel">
+        <h3>ترك شيء اختياري</h3><p class="muted">اختاري عادة أو متعة معتادة واتركيها أسبوعاً للتدرّب على الاختيار الواعي.</p>
+        <label class="field-label" for="weeklyAbstain">ما الشيء الذي اخترت تركه هذا الأسبوع؟</label>
+        <input id="weeklyAbstain" type="text" placeholder="اكتبي اختيارك">
+        <label class="check-row single"><input type="checkbox" id="abstainDone"><span><b>أكملت تحدي هذا الأسبوع</b></span></label>
+      </div>
+      <div class="panel">
+        <h3>جلسة الصيانة</h3><p class="muted">راجعي أسبوعك، رتّبي أولوياتك، واستعدّي للأسبوع الجديد.</p>
+        <textarea id="weeklyReview" rows="4" placeholder="ما الذي نجح؟ ما الذي يحتاج إلى تعديل؟ ما أهم خطوة للأسبوع القادم؟"></textarea>
+        <label class="check-row single"><input type="checkbox" id="maintenanceDone"><span><b>أنجزت جلسة الصيانة</b></span></label>
+        <button class="gold-btn" id="saveWeekly">حفظ مراجعة الأسبوع</button>
+      </div>
+      <div class="panel"><h3>سجل الأسابيع</h3><div id="weeklyHistory" class="history-list"></div></div>
+    </section>
+
+    <section id="view-hobbies" class="view hidden">
+      <div class="section-heading"><div><small>ثلاث تجارب إبداعية</small><h2>رحلة الهوايات</h2></div></div>
+      <div id="hobbyCards" class="hobby-cards"></div>
+      <div class="panel"><h3>معرض إنجازاتك</h3><p class="muted">أضيفي وصفاً أو رابطاً لصورة محفوظة لديك لتوثيق ما صنعتِه أو تعلمتِه.</p>
+        <label class="field-label" for="hobbyEntry">تجربة أو إنجاز جديد</label><textarea id="hobbyEntry" rows="3" placeholder="مثلاً: جرّبت مزج لونين ورسمت زهرة..."></textarea>
+        <label class="field-label" for="hobbyMonth">الشهر</label><select id="hobbyMonth"><option value="0">الشهر الأول — الرسم</option><option value="1">الشهر الثاني — الأشغال اليدوية</option><option value="2">الشهر الثالث — التصوير</option></select>
+        <button class="gold-btn" id="addHobbyEntry">إضافة إلى سجلي</button>
+        <div id="hobbyJournal" class="history-list"></div>
+      </div>
+    </section>
+
+    <section id="view-calendar" class="view hidden">
+      <div class="section-heading"><div><small>كل يوم خطوة</small><h2>تقويم التسعين</h2></div></div>
+      <div class="legend"><span>● مكتمل</span><span>◐ جزئي</span><span>○ لم يكتمل</span><span>— مستثنى</span></div>
+      <div id="calendarMonths" class="calendar-months"></div>
+      <div class="panel"><h3>تسجيل استثناء يوم</h3><p class="muted">استخدميه عند وجود ظرف يمنعك من أداء الروتين. لن يُحسب اليوم فشلاً ولن يمحو تقدمك.</p>
+        <label class="field-label" for="exceptionDate">التاريخ</label><input id="exceptionDate" type="date"><label class="field-label" for="exceptionReason">السبب (اختياري)</label><input id="exceptionReason" placeholder="ظرف أو راحة ضرورية"><button class="outline-btn" id="addException">تسجيل اليوم كاستثناء</button>
+      </div>
+    </section>
+
+    <section id="view-reports" class="view hidden">
+      <div class="section-heading"><div><small>تأملي في تقدمك</small><h2>التقييمات</h2></div></div>
+      <div class="summary-grid"><article class="stat-card"><span>نسبة إنجاز العادات</span><strong id="habitRate">0%</strong></article><article class="stat-card"><span>أيام مكتملة</span><strong id="reportDays">0</strong></article><article class="stat-card"><span>أيام جزئية</span><strong id="partialDays">0</strong></article></div>
+      <div class="panel"><h3>تقييم شهري</h3><div id="monthlyReports"></div></div>
+      <div class="panel"><h3>تقييمك الختامي</h3><p class="muted">في نهاية الرحلة، اكتبي ما تغيّر في عاداتك وما تريدين مواصلته.</p><textarea id="finalReflection" rows="5" placeholder="أهم ما تعلمته خلال التسعين يوماً..."></textarea><button class="gold-btn" id="saveFinal">حفظ التقييم الختامي</button></div>
+    </section>
+
+    <section id="view-notes" class="view hidden">
+      <div class="section-heading"><div><small>مساحة حرة</small><h2>دفتر الملاحظات</h2></div></div>
+      <div class="panel"><textarea id="generalNotes" rows="9" placeholder="أفكار، خواطر، ملاحظات، أمور تريدين تذكرها..."></textarea><button class="gold-btn" id="saveNotes">حفظ الملاحظات</button></div>
+    </section>
+
+    <section id="view-settings" class="view hidden">
+      <div class="section-heading"><div><small>بياناتك تحتفظين بها</small><h2>الإعدادات والنسخ الاحتياطي</h2></div></div>
+      <div class="panel"><h3>مدة الرحلة</h3><p>البداية: 24 ديسمبر 2026</p><p>النهاية: 23 مارس 2027</p><p class="muted tiny">هذه التواريخ ثابتة في هذه النسخة.</p></div>
+      <div class="panel"><h3>النسخ الاحتياطي</h3><p class="muted">نزّلي نسخة من بياناتك للاحتفاظ بها، أو استعيدي نسخة سابقة على هذا الجهاز.</p><div class="button-row"><button class="gold-btn" id="exportData">تصدير نسخة احتياطية</button><label class="file-btn">استيراد نسخة<input type="file" id="importData" accept="application/json"></label></div></div>
+      <div class="panel"><h3>التثبيت والعمل دون إنترنت</h3><p class="muted">بعد فتح التطبيق مرة مع اتصال بالإنترنت، يمكن تثبيته على الشاشة الرئيسية واستخدام الصفحات المحفوظة دون اتصال.</p><button class="outline-btn" id="installBtn" disabled>تثبيت التطبيق</button><p class="tiny muted" id="installHint">إذا لم يظهر خيار التثبيت، استخدمي قائمة المتصفح ثم «إضافة إلى الشاشة الرئيسية».</p></div>
+      <div class="panel danger-zone"><h3>إعادة ضبط البيانات</h3><p class="muted">هذا الإجراء يحذف بيانات الرحلة المحفوظة على هذا الجهاز. صدّري نسخة احتياطية أولاً إن أردت الاحتفاظ بها.</p><button class="danger-btn" id="resetData">إعادة ضبط الرحلة</button></div>
+    </section>
+
+    <footer>روتين التسعين · 90 يوماً من البناء الهادئ <span>✦</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
